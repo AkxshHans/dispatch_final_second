@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" tpye="image/png" href="WhatsApp Image 2025-09-08 at 11.13.36 PM.png">
+  <title>AutoDispatchAI — AI Dispatch Automation for Trucking Fleets</title>
+  <meta name="description" content="AutoDispatchAI automates trucking dispatch: load search, negotiations, GPS tracking, and cross-border eManifests. Launching 2025." />
+  <meta property="og:title" content="AutoDispatchAI — AI Dispatch Automation" />
+  <meta property="og:description" content="Your 24/7 digital dispatcher—finds loads, negotiates, tracks, and notifies." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .mainheading {
+      font-size: 1.4em;
+    }
+    /* ===== Light theme tokens (white bg / black font) ===== */
+    :root{
+      --bg: #FFFFFF;             /* white background */
+      --text: #0B1220;           /* near-black text */
+      --muted: #3C4D66;          /* slate muted */
+      --accent: #10B981;         /* emerald */
+      --accent-2: #1E3A8A;       /* deep blue */
+      --border: rgba(2, 6, 23, 0.08);
+      --card: rgba(2, 6, 23, 0.03);
+      --shadow: 0 10px 30px rgba(2,6,23,0.08);
+      --maxw: 1200px;
+      --radius: 18px;
+    }
+
+    html,body{height:100%}
+    body{
+      margin:0; background: var(--bg); color:var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      -webkit-font-smoothing:antialiased;
+    }
+    img{max-width:100%; display:block}
+    a{color:inherit; text-decoration:none}
+    .container{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+    h1,h2,h3{letter-spacing:-.02em; margin:0 0 12px}
+    h1{font-size:clamp(2.2rem, 3.5vw + 1rem, 3.25rem); line-height:1.05}
+    h2{font-size:clamp(1.8rem, 2vw + 1rem, 2.25rem)}
+    h3{font-size:clamp(1.2rem, 1vw + 1rem, 1.35rem)}
+    p{margin:0 0 12px; color:var(--muted); font-size:1.05rem}
+    .small{font-size:.92rem; color:var(--muted)}
+    .muted{color:var(--muted)}
+    section{padding:64px 0}
+
+    /* ===== Header / Nav ===== */
+    header{
+      position:sticky; top:0; z-index:50; background: rgba(255,255,255,.8);
+      backdrop-filter: blur(10px); border-bottom:1px solid var(--border);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; height:68px}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px}
+    .brand-badge{
+      width:28px; height:28px; border-radius:8px; display:grid; place-items:center;
+      background:linear-gradient(135deg, #10B981, #1E3A8A);
+      box-shadow: 0 6px 18px rgba(30,58,138,.18);
+    }
+    .nav a.link{padding:10px 12px; border-radius:12px; color:var(--muted); font-weight:600}
+    .nav a.link:hover{background:var(--card); color:var(--text)}
+
+    /* ===== Buttons ===== */
+    .btn{
+      display:inline-flex; align-items:center; gap:.5rem; padding:12px 18px; border-radius:999px;
+      font-weight:700; border:1px solid rgba(2,6,23,.12);
+      background:linear-gradient(90deg,#10B981,#1E3A8A); color:#fff;
+      box-shadow: 0 10px 30px rgba(30,58,138,.18);
+      transition: transform .18s ease, box-shadow .18s ease, opacity .2s;
+    }
+    .btn:hover{transform: translateY(-2px); box-shadow: 0 12px 40px rgba(30,58,138,.24)}
+    .btn.secondary{
+      background:transparent; color:var(--text);
+      border:1px solid var(--border); box-shadow:none; font-weight:600;
+    }
+    .btn.ghost{background:transparent; border-color:transparent; color:var(--muted)}
+
+    /* ===== Cards / Grid ===== */
+    .card{
+      background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:22px;
+      box-shadow:var(--shadow); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .card:hover{transform: translateY(-3px); box-shadow: 0 14px 34px rgba(2,6,23,0.12); border-color: rgba(16,185,129,.35)}
+    .grid{display:grid; gap:18px}
+    .grid.cols-2{grid-template-columns: repeat(2, 1fr)}
+    .grid.cols-3{grid-template-columns: repeat(3, 1fr)}
+    .grid.cols-4{grid-template-columns: repeat(4, 1fr)}
+    @media (max-width: 992px){ .grid.cols-4{grid-template-columns: repeat(2, 1fr)} }
+    @media (max-width: 700px){
+      .grid.cols-2, .grid.cols-3, .grid.cols-4{grid-template-columns:1fr}
+      section{padding:52px 0}
+    }
+    @media (max-width: 700px) {
+  .nav .link{
+    display: none;
+  }
+}
+
+    /* ===== Hero ===== */
+    .hero{text-align:center; padding:88px 0 56px}
+    .hero .cta-row{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:18px}
+    .microproof{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:12px}
+    .chip{
+      display:inline-flex; align-items:center; gap:.5rem; padding:.4rem .7rem; border:1px solid var(--border);
+      border-radius:999px; font-size:.85rem; color:var(--muted); background:rgba(2,6,23,.02)
+    }
+
+    /* ===== Marquee (logos) ===== */
+    .marquee{overflow:hidden; border-top:1px solid var(--border); border-bottom:1px solid var(--border); background:rgba(2,6,23,.02)}
+    .marquee-track{display:flex; gap:42px; padding:14px 0; will-change:transform; white-space:nowrap}
+    .logo-pill{padding:.45rem .75rem; border:1px solid var(--border); border-radius:999px; color:var(--muted); background:#fff}
+
+    /* ===== Pricing ===== */
+    .price{font-size:2rem; font-weight:800; color:var(--text)}
+    .muted-big{color:var(--muted); font-size:1rem}
+    .plan{position:relative}
+    .ribbon{
+      position:absolute; top:12px; right:12px; font-size:.7rem; background:#fff; color:var(--text);
+      padding:.25rem .5rem; border-radius:999px; font-weight:800; border:1px solid var(--border)
+    }
+
+    /* ===== FAQ ===== */
+    .faq{max-width:900px}
+    .faq details{border:1px solid var(--border); border-radius:16px; padding:14px 16px; background:#fff}
+    .faq details:not(:last-child){margin-bottom:12px}
+    .faq summary{cursor:pointer; font-weight:700; color:var(--text)}
+    .faq .a{margin-top:8px}
+
+    /* ===== Sticky mobile CTA ===== */
+    .sticky-cta{
+      position:fixed; left:0; right:0; bottom:0; z-index:60; display:none; padding:10px;
+      background:rgba(255,255,255,.92); backdrop-filter: blur(8px); border-top:1px solid var(--border);
+    }
+    .sticky-cta .inner{display:flex; gap:10px; justify-content:center}
+    @media (max-width:640px){ .sticky-cta{display:block} }
+
+    /* ===== Footer ===== */
+    footer{border-top:1px solid var(--border); background:#fff; padding:24px 0}
+
+    /* Accessibility focus */
+    :focus-visible{outline:3px solid rgba(16,185,129,.35); outline-offset:2px; border-radius:8px}
+  </style>
+</head>
+<body>
+  
+  <header>
+    <div class="container nav" role="navigation" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="AutoDispatchAI Home">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="8" fill="#fff" opacity=".9"/>
+            <path d="M3 10h4l2-4h6" stroke="#1E3A8A" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+      <div class="mainheading"> AutoDispatchAI </div>
+      </a>
+      <nav>
+        <a class="link" href="#features">Features</a>
+        <a class="link" href="#how">How it works</a>
+        <a class="link" href="#about">About</a>
+        <a class="link" href="#pricing">Pricing</a>
+        <a class="link" href="#team">Founders</a>
+        <a class="link" href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <h1>AI Dispatch Automation for Trucking Fleets</h1>
+        <p>Your 24/7 digital dispatcher—finds loads, negotiates, tracks, and notifies.</p>
+        <p class="small">Launching 2025 • Built by dispatchers & engineers • Cross-border ready</p>
+        <div class="cta-row" role="group" aria-label="Primary actions">
+          <a href="#pricing" class="btn" aria-label="Start 7-Day Free Trial">Start 7-Day Free Trial</a>
+          <a href="#demo" class="btn secondary" aria-label="Watch 90-second demo">Watch 90s Demo</a>
+        </div>
+        <div class="microproof" aria-label="Works with">
+          <span class="chip">Airtable</span>
+          <span class="chip">n8n</span>
+          <span class="chip">Samsara</span>
+          <span class="chip">LoadLink</span>
+          <span class="chip">BorderConnect</span>
+          <span class="chip">Twilio</span>
+          <span class="chip">Gmail</span>
+        </div>
+        <div id="status" class="small" style="margin-top:16px; color:var(--accent)">Scanning Load Boards… ✓</div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <section class="marquee" aria-label="Integrations">
+      <div class="container">
+        <div class="marquee-track" id="marqueeTrack">
+          <span class="logo-pill">Airtable</span>
+          <span class="logo-pill">n8n</span>
+          <span class="logo-pill">Samsara</span>
+          <span class="logo-pill">LoadLink</span>
+          <span class="logo-pill">BorderConnect</span>
+          <span class="logo-pill">Twilio</span>
+          <span class="logo-pill">Gmail</span>
+          <span class="logo-pill">Airtable</span>
+          <span class="logo-pill">n8n</span>
+          <span class="logo-pill">Samsara</span>
+          <span class="logo-pill">LoadLink</span>
+          <span class="logo-pill">BorderConnect</span>
+          <span class="logo-pill">Twilio</span>
+          <span class="logo-pill">Gmail</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+      <div class="container">
+        <h2>Why fleets choose AutoDispatchAI</h2>
+        <p class="small">Smart Load Bot • Live Ops Map • Border-Ready</p>
+        <div class="grid cols-3" style="margin-top:18px">
+          <article class="card feat"><h3>Smart Load Bot</h3><p>Auto-search & shortlist loads (LTL/FTL) with target RPM.</p></article>
+          <article class="card feat"><h3>Live Ops Map</h3><p>Real-time GPS (Samsara), ETAs, and exception alerts.</p></article>
+          <article class="card feat"><h3>Border-Ready</h3><p>eManifest automation (US↔CA) with status updates.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how">
+      <div class="container">
+        <h2>Your Dispatch, Fully Automated</h2>
+        <p class="small">Four steps to value</p>
+        <div class="grid cols-4" style="margin-top:18px">
+          <div class="card how"><h3>Ingest</h3><p>Connect Airtable, Samsara, Twilio, Gmail.</p></div>
+          <div class="card how"><h3>Discover</h3><p>AI finds & ranks loads near your drop.</p></div>
+          <div class="card how"><h3>Book</h3><p>AI negotiates by script; one-tap confirm.</p></div>
+          <div class="card how"><h3>Deliver</h3><p>Driver updates, RateCon/POD → invoice sent.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT (NEW) -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="container">
+        <h2 id="about-title">About AutoDispatchAI</h2>
+        <div class="grid cols-2" style="margin-top:12px">
+          <div class="card about">
+            <h3>Built by an Industry Insider & a Tech Visionary</h3>
+            <p>AutoDispatchAI wasn’t born in a boardroom — it started on the dispatch floor. We’re combining lived trucking experience with sharp engineering to remove the busywork from dispatch.</p>
+            <ul class="small" style="margin:10px 0 0; padding-left:18px; color:var(--muted)">
+              <li><strong>Dispatch-first design:</strong> copy, flows, and guardrails built for real fleets.</li>
+              <li><strong>Autonomy, not hype:</strong> human-in-the-loop, clear logs, audit trails.</li>
+              <li><strong>Cross-border ready:</strong> eManifest automation for US↔CA.</li>
+            </ul>
+          </div>
+          <div class="card about">
+            <h3>Mission & Principles</h3>
+            <p>Our mission is simple: help fleets run 24/7 without babysitting load boards and inboxes.</p>
+            <ul class="small" style="margin:10px 0 0; padding-left:18px; color:var(--muted)">
+              <li>Honest claims. Real demos. No fake logos.</li>
+              <li>Data privacy by default: least-privilege access, encryption, deletion upon request.</li>
+              <li>Built to scale from 1–1000+ trucks.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRATEGIC INTELLIGENCE -->
+    <section id="brain">
+      <div class="container">
+        <h2>More Than Automation. It’s Strategic Intelligence.</h2>
+        <div class="grid cols-2" style="margin-top:16px">
+          <div class="card brain"><h3>VIP Lanes</h3><p>Fast-track pre-approved brokers. AI prepares bookings.</p></div>
+          <div class="card brain"><h3>Driver Preferences</h3><p>Respect hometime & lanes for higher acceptance.</p></div>
+          <div class="card brain"><h3>Triangle Loads</h3><p>Reduce empty miles with multi-leg plans.</p></div>
+          <div class="card brain"><h3>Local Maestro</h3><p>Cluster multi-stop city runs in real-time.</p></div>
+        </div>
+        <p class="small" style="margin-top:8px">Built to adapt from 1–1000+ trucks.</p>
+      </div>
+    </section>
+
+    <!-- ROI -->
+    <section id="roi">
+      <div class="container">
+        <h2>The Math is Simple. The Savings are Real.</h2>
+        <div class="grid cols-2" style="margin-top:16px; align-items:stretch">
+          <div class="card roi"><h3>Before</h3><p class="muted-big">Manual Ops: 10 dispatchers ≈ $60,000/mo</p></div>
+          <div class="card roi"><h3>After</h3><p class="muted-big">2 dispatchers ≈ $12,000/mo + platform ≈ $7,000/mo = <strong>$19,000/mo</strong></p><p class="small">Estimated savings: <strong>$40k+/mo</strong> for a 100-truck fleet* (varies by lanes and utilization)</p></div>
+        </div>
+        <div class="cta-row" style="justify-content:flex-start; margin-top:16px">
+          <a class="btn" href="#contact">Calculate My Savings</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="container">
+        <h2>Simple plans for any fleet size</h2>
+        <p class="small">Save 20% on annual plans. 7-day free trial.</p>
+        <div class="grid cols-3" style="margin-top:18px">
+          <div class="card plan pricecard">
+            <div class="ribbon">Basic</div>
+            <div class="price">$499<span class="small">/mo</span></div>
+            <p>1–5 trucks • Smart Load Bot • Ops Map • Email/SMS</p>
+            <div style="margin-top:12px"><a class="btn" href="#signup">Start Free Trial</a></div>
+          </div>
+          <div class="card plan pricecard" style="border-color:#c7d2fe; box-shadow:0 0 0 1px #c7d2fe, 0 30px 60px rgba(59,130,246,.08)">
+            <div class="ribbon">Most Popular</div>
+            <div class="price">$1,199<span class="small">/mo</span></div>
+            <p>6–20 trucks • eManifests • Advanced Routing • Priority Support</p>
+            <div style="margin-top:12px"><a class="btn" href="#signup">Start Free Trial</a></div>
+          </div>
+          <div class="card plan pricecard">
+            <div class="ribbon">Enterprise</div>
+            <div class="price">Custom</div>
+            <p>21–1000+ trucks • SSO • Custom SLAs • API Access</p>
+            <div style="margin-top:12px"><a class="btn secondary" href="#contact">Contact Sales</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- USE CASES -->
+    <section id="use-cases">
+      <div class="container">
+        <h2>Built for Every Role in Your Fleet</h2>
+        <div class="grid cols-4" style="margin-top:16px">
+          <div class="card use"><h3>Owner-Operator</h3><p>Find better loads, faster.</p></div>
+          <div class="card use"><h3>Dispatcher</h3><p>Automate repeat tasks, focus on exceptions.</p></div>
+          <div class="card use"><h3>Compliance</h3><p>Border paperwork without the scramble.</p></div>
+          <div class="card use"><h3>Finance</h3><p>Faster POD → invoice cycles, cleaner cash flow.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOUNDERS / TEAM -->
+    <section id="team">
+      <div class="container">
+        <h2>The Team Behind AutoDispatchAI</h2>
+        <div class="grid cols-3" style="margin-top:16px">
+          <div class="card team"><h3>Deepak Sidhu</h3><p><strong>Founder & CEO</strong></p><p>Deepak drives the vision and strategy behind AutoDispatchAI. Drawing on firsthand experience of the daily chaos and lost profits in trucking operations, he set out to create the tool he always wished existed. He’s passionate about applying AI to real-world logistics challenges and is building a company that puts carriers first — combining industry insight with entrepreneurial drive.</p></div>
+          <div class="card team"><h3>Danny Singh</h3><p><strong>Co-Founder & Head of Operations</strong></p><p>Danny brings over six years of experience as Head Planner at a major Canadian carrier. Having lived the daily challenges of manual dispatch, he shapes AutoDispatchAI’s workflows to be practical, intuitive, and rooted in real fleet operations.</p></div>
+          <div class="card team"><h3>Akash Hans</h3><p><strong>Co-Founder & Head of Technology</strong></p><p>A systems architect and software engineer, Akash designs the technical backbone of AutoDispatchAI — from AI workflows and integrations to a premium product experience. Working closely with the founding team, he ensures the platform is as reliable as it is innovative.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container faq">
+        <h2>Questions? We’ve Got Answers.</h2>
+        <details class="faqrow"><summary>What exactly is AutoDispatchAI?</summary><div class="a"><p>AutoDispatchAI is your 24/7 AI Co-pilot. It automates 80% of your daily dispatch tasks—finding loads, tracking trucks, and handling paperwork—so you can focus on growing your business.
+</p></div></details>
+        <details class="faqrow"><summary>Is there a free trial?</summary><div class="a"><p>Absolutely. We offer a 15-day, no-commitment free trial. You can see how it works with your own fleet, risk-free.</p></div></details>
+        <details class="faqrow"><summary>How do I get started? Is it complicated?</summary><div class="a"><p>Getting started is simple. You sign up and connect your existing tools (like your ELD and email) through our guided setup. Our team provides a one-on-one onboarding call to get you live in under 60 minutes.
+</p></div></details>
+        <details class="faqrow"><summary>Is my company's data private and secure?
+</summary><div class="a"><p>Yes. This is our #1 priority. You own 100% of your data. It stays within your own accounts (your Airtable, your n8n, your Twilio). We use enterprise-grade encryption and will never sell or share your information.
+</p></div></details>
+        <details class="faqrow"><summary>Does it integrate with my ELD (like Samsara)?</summary><div class="a"><p>Yes. We integrate directly with Samsara for live GPS and HOS. But it's more than just tracking—our AI also acts as your 24/7 Safety Supervisor, sending automated alerts to drivers for overspeeding or harsh braking.</p></div></details>
+        <details class="faqrow"><summary>Does your AI organize both LTL and FTL loads?</summary><div class="a"><p>Yes. Our AI acts as a smart "Load Planner." It can analyze multiple LTL drops to find the most profitable routes, and even suggest opportunities to combine them into a high-revenue FTL run.</p></div></details>
+                <details class="faqrow"><summary>How does the system manage different driver types (City vs. Highway)?</summary><div class="a"><p>Our platform acts as a "Fair & Efficient HR Co-pilot." It assigns the right load to the right driver based on their preferences and automatically tracks city hours and highway miles separately for accurate, transparent payroll.</p></div></details>
+                                <details class="faqrow"><summary>Will the AI really negotiate rates for me?</summary><div class="a"><p>Our AI acts as a smart co-pilot. It can propose data-driven counter-offers based on your custom rules (like your minimum RPM), but the final decision to book is always yours.
+</p></div></details>
+                <details class="faqrow"><summary>Does the platform help manage finances?</summary><div class="a"><p>Yes. AutoDispatchAI is your "Financial Command Center." It automatically tracks broker payment due dates and can send reminders on your behalf. It also generates ready-to-process payroll reports, saving you hours of admin work.</p></div></details>
+                                <details class="faqrow"><summary>How is your pricing structured?</summary><div class="a"><p>We offer simple, transparent monthly plans based on the number of trucks in your fleet. Our pricing is designed to provide a massive return on investment, often saving our clients over 10 times what they pay.</p></div></details>
+
+
+
+
+        <div class="cta-row" style="margin-top:12px"><a class="btn" href="#contact">Still have questions? Book a 20-minute call</a></div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section id="final-cta">
+      <div class="container">
+        <div class="card final" style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap">
+          <div>
+            <h2 style="margin:0">The Future of Dispatch Is Here. Don’t Get Left Behind.</h2>
+            <p style="margin:4px 0 0" class="muted">Start automating your fleet in days — not months.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <a class="btn" href="#pricing">Start 7-Day Free Trial</a>
+            <a class="btn secondary" href="#contact">Book a Live Walkthrough</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky CTA (mobile) -->
+  <div class="sticky-cta" role="region" aria-label="Sticky actions">
+    <div class="inner container">
+      <a class="btn" href="#pricing">Start Free Trial</a>
+      <a class="btn secondary" href="#about">About</a>
+      <a class="btn secondary" href="#demo">View Demo</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container" style="display:flex; gap:12px; justify-content:space-between; flex-wrap:wrap">
+      <div class="small">© <span id="yr"></span> AutoDispatchAI Inc. • CANADA</div>
+      <div class="small">
+        <a href="#privacy" class="link">Privacy</a> •
+        <a href="#terms" class="link">Terms</a> •
+        <a href="#status" class="link">Status</a> •
+        <a href="#security" class="link">Security</a> •
+        <a href="mailto:demo@autodispatchai.com" class="link">demo@autodispatchai.com</a> •
+        <a href="tel:+14164274542" class="link">+1-416-427-4542</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+
+  <script>
+    // Year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Smooth anchor scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const id = a.getAttribute('href').slice(1);
+        if(!id) return;
+        const target = document.getElementById(id) || document.querySelector(`[name="${id}"]`);
+        if(target){
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      })
+    });
+
+    // Status chips rotation (subtle)
+    (function(){
+      const messages = [
+        "Scanning Load Boards… ✓",
+        "Negotiating Rates… ✓",
+        "eManifest Submitted… ✓"
+      ];
+      let i = 0; const el = document.getElementById("status");
+      setInterval(()=>{ i=(i+1)%messages.length; if(el) el.textContent = messages[i]; }, 2800);
+    })();
+
+    // Simple marquee
+    (function(){
+      const track = document.getElementById('marqueeTrack');
+      if(!track) return;
+      let x = 0;
+      function step(){
+        x -= 0.4; if (Math.abs(x) > track.scrollWidth/2) x = 0;
+        track.style.transform = `translateX(${x}px)`;
+        requestAnimationFrame(step);
+      }
+      step();
+      track.addEventListener('mouseenter', ()=> track.style.animationPlayState='paused');
+      track.addEventListener('mouseleave', ()=> track.style.animationPlayState='running');
+    })();
+
+    // ===== GSAP ANIMATIONS =====
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Page intro
+    gsap.from("header", {y:-40, autoAlpha:0, duration:0.6, ease:"power2.out"});
+    gsap.from("#hero h1", {y:24, autoAlpha:0, duration:0.7, ease:"power3.out", delay:0.05});
+    gsap.from("#hero p", {y:20, autoAlpha:0, duration:0.6, ease:"power3.out", stagger:0.06, delay:0.1});
+    gsap.from("#hero .cta-row .btn", {y:18, autoAlpha:0, duration:0.5, ease:"power2.out", stagger:0.05, delay:0.18});
+
+    // Section reveals
+    const revealSection = (sel)=> {
+      gsap.from(sel, {
+        autoAlpha:0, y:26, duration:0.7, ease:"power2.out",
+        scrollTrigger: {trigger: sel, start:"top 84%"}
+      });
+    };
+    ["#features", "#how", "#about", "#brain", "#roi", "#pricing", "#use-cases", "#team", "#faq", "#final-cta"].forEach(revealSection);
+
+    // Cards stagger per section
+    const staggerCards = (cardSel)=> {
+      gsap.from(cardSel, {
+        autoAlpha:0, y:18, duration:0.5, ease:"power2.out", stagger:0.06,
+        scrollTrigger: {trigger: cardSel, start:"top 88%"}
+      });
+    };
+    staggerCards(".feat");
+    staggerCards(".how");
+    staggerCards(".about");
+    staggerCards(".brain");
+    staggerCards(".roi");
+    staggerCards(".pricecard");
+    staggerCards(".use");
+    staggerCards(".team");
+    staggerCards(".faqrow");
+
+  </script>
+</body>
+</html>
